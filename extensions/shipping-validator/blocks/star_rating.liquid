@@ -1,0 +1,53 @@
+{% schema %}
+{
+  "name": "Shipping Validator",
+  "target": "section",
+  "stylesheet": "app.css",
+  "javascript": "app.js",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#e6fffa"
+    },
+    {
+      "type": "text",
+      "id": "loading_msg",
+      "label": "Loading Message",
+      "default": "Checking availability..."
+    }
+  ]
+}
+{% endschema %}
+
+<div id="shipping-widget" style="background-color: {{ block.settings.bg_color }}; padding: 15px; border-radius: 8px; margin-top: 10px; font-weight: bold; display: none;">
+  <span id="shipping-icon">🔄</span>
+  <span id="shipping-text">{{ block.settings.loading_msg }}</span>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const widget = document.getElementById('shipping-widget');
+    const textSpan = document.getElementById('shipping-text');
+    const iconSpan = document.getElementById('shipping-icon');
+    
+    const productId = "{{ product.id }}"; 
+    
+    widget.style.display = 'block';
+
+    // Fetch from the App Proxy
+    fetch(`/apps/check-shipping?product_id=${productId}`)
+      .then(response => response.json())
+      .then(data => {
+        if (data.ok) {
+           textSpan.innerText = data.message;
+           iconSpan.innerText = ""; 
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        textSpan.innerText = "Connection Error: Please refresh page.";
+      });
+  });
+</script>
