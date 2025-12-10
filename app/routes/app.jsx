@@ -2,7 +2,7 @@
 import { Frame, Navigation, AppProvider } from "@shopify/polaris";
 import "@shopify/polaris/build/esm/styles.css";
 import enTranslations from "@shopify/polaris/locales/en.json";
-import { HomeMinor, SettingsMinor, NoteMinor } from '@shopify/polaris-icons';
+import { HomeIcon, SettingsIcon, NoteIcon } from '@shopify/polaris-icons';
 import { Outlet, useLocation } from "react-router";
 
 // הפונקציה הראשית של ה-Layout
@@ -17,19 +17,19 @@ export default function App() {
           {
             url: '/app',
             label: 'Dashboard',
-            icon: HomeMinor,
+            icon: HomeIcon,
             exactMatch: true,
           },
           {
             url: '/app/rules',
             label: 'Zone Rules',
-            icon: NoteMinor,
+            icon: NoteIcon,
             exactMatch: false,
           },
           {
             url: '/app/settings',
             label: 'Settings',
-            icon: SettingsMinor,
+            icon: SettingsIcon,
             exactMatch: false,
           },
         ]}
