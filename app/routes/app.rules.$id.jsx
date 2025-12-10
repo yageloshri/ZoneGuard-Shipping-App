@@ -12,7 +12,7 @@ import {
   Banner,
   InlineStack,
   Box,
-  Switch,
+  Checkbox,
   Divider
 } from '@shopify/polaris';
 import { useState, useCallback, useEffect } from "react";
@@ -158,7 +158,7 @@ export default function ZoneDetailsPage() {
               <TextField label="Description" value={description} onChange={setDescription} autoComplete="off" multiline={3} />
               <InlineStack align="space-between">
                  <Text>Active</Text>
-                 <Switch checked={isActive} onChange={setIsActive} />
+                 <Checkbox checked={isActive} onChange={setIsActive} label="Active" labelHidden />
               </InlineStack>
             </BlockStack>
           </Card>

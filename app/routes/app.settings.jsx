@@ -10,7 +10,7 @@ import {
   Banner,
   Box,
   InlineStack,
-  Switch
+  Checkbox
 } from '@shopify/polaris';
 import { useState, useCallback, useEffect } from "react";
 import { authenticate } from "../shopify.server";
@@ -92,7 +92,7 @@ export default function SettingsPage() {
               <BlockStack gap="200">
                  <InlineStack align="space-between">
                     <Text as="span">Enable Zone Guard</Text>
-                    <Switch
+                    <Checkbox
                         checked={isActive}
                         onChange={handleToggle}
                         label="Enable App"
