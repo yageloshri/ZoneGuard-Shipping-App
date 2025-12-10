@@ -1,4 +1,4 @@
-import { json, redirect } from "react-router";
+import { data, redirect } from "react-router";
 import { useLoaderData, useSubmit, useNavigate, useActionData } from "react-router";
 import {
   Page,
@@ -33,7 +33,7 @@ export const loader = async ({ request, params }) => {
     return redirect("/app/rules");
   }
 
-  return json({ zone });
+  return data({ zone });
 };
 
 export const action = async ({ request, params }) => {
@@ -56,7 +56,7 @@ export const action = async ({ request, params }) => {
       where: { id: zoneId },
       data: { name, description, isActive },
     });
-    return json({ status: "success", message: "Zone updated" });
+    return data({ status: "success", message: "Zone updated" });
   }
 
   if (actionType === "addRule") {
@@ -72,13 +72,13 @@ export const action = async ({ request, params }) => {
         value,
       },
     });
-    return json({ status: "success", message: "Rule added" });
+    return data({ status: "success", message: "Rule added" });
   }
 
   if (actionType === "deleteRule") {
     const ruleId = parseInt(formData.get("ruleId"));
     await prisma.rule.delete({ where: { id: ruleId } });
-    return json({ status: "success", message: "Rule deleted" });
+    return data({ status: "success", message: "Rule deleted" });
   }
 
   return null;

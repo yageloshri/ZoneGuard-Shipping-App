@@ -1,4 +1,4 @@
-import { json } from "react-router";
+import { data } from "react-router";
 import { useLoaderData, useSubmit, useNavigate } from "react-router";
 import {
   Page,
@@ -23,7 +23,7 @@ export const loader = async ({ request }) => {
     include: { rules: true },
     orderBy: { createdAt: 'desc' },
   });
-  return json({ zones });
+  return data({ zones });
 };
 
 export const action = async ({ request }) => {
@@ -39,7 +39,7 @@ export const action = async ({ request }) => {
         isActive: true,
       },
     });
-    return json({ status: "created", zone: newZone });
+    return data({ status: "created", zone: newZone });
   }
   
   return null;

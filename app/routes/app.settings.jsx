@@ -1,4 +1,4 @@
-import { json } from "react-router";
+import { data } from "react-router";
 import { useLoaderData, useSubmit, useActionData } from "react-router";
 import {
   Page,
@@ -33,7 +33,7 @@ export const loader = async ({ request }) => {
     });
   }
 
-  return json({ settings });
+  return data({ settings });
 };
 
 export const action = async ({ request }) => {
@@ -49,7 +49,7 @@ export const action = async ({ request }) => {
     create: { shop, isActive },
   });
 
-  return json({ status: "success", settings });
+  return data({ status: "success", settings });
 };
 
 export default function SettingsPage() {
