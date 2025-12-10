@@ -30,3 +30,33 @@ model Session {
   collaborator  Boolean?  @default(false)
   emailVerified Boolean?  @default(false)
 }
+
+model Settings {
+  id          Int      @id @default(autoincrement())
+  shop        String   @unique
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Zone {
+  id          Int      @id @default(autoincrement())
+  shop        String
+  name        String
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  rules       Rule[]
+}
+
+model Rule {
+  id          Int      @id @default(autoincrement())
+  zoneId      Int
+  zone        Zone     @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+  type        String   // e.g., "ZIP_CODE", "WEIGHT", "PRICE"
+  condition   String   // e.g., "EQUALS", "CONTAINS", "GREATER_THAN"
+  value       String   // The actual value to check against
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
